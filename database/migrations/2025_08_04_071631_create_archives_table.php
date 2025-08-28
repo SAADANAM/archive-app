@@ -30,3 +30,8 @@ return new class extends Migration
         Schema::dropIfExists('archives');
     }
 };
+
+    {
+        Schema::dropIfExists('archives');
+    }
+};

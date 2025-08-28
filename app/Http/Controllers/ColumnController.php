@@ -105,3 +105,46 @@ class ColumnController extends Controller
             ->with('success', 'Column deleted successfully.');
     }
 }
+
+     */
+    public function edit(string $id)
+    {
+        $column = Column::findOrFail($id);
+        $racks = Rack::all();
+        
+        return Inertia::render('Columns/Edit', [
+            'column' => $column,
+            'racks' => $racks,
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $column = Column::findOrFail($id);
+        
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'rack_id' => 'required|exists:racks,id',
+        ]);
+
+        $column->update($validated);
+
+        return redirect()->route('columns.index')
+            ->with('success', 'Column updated successfully.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $column = Column::findOrFail($id);
+        $column->delete();
+
+        return redirect()->route('columns.index')
+            ->with('success', 'Column deleted successfully.');
+    }
+}

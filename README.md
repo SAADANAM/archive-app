@@ -167,3 +167,111 @@ After running the seeder, you can log in with:
 ## License
 
 This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+   php artisan migrate
+   php artisan db:seed
+   ```
+
+6. **Build frontend assets**
+   ```bash
+   npm run build
+   ```
+
+7. **Start the development server**
+   ```bash
+   php artisan serve
+   ```
+
+## Default Users
+
+After running the seeder, you can log in with:
+
+- **Admin User**: `admin@example.com` / `password`
+- **Regular User**: `user@example.com` / `password`
+
+## Usage
+
+### Dashboard
+- View the complete storage hierarchy
+- Expand/collapse sections to see details
+- Quick action buttons for common tasks
+
+### Archive Management
+- **Create**: Add new archive entries with location assignment
+- **Edit**: Modify archive details and move between locations
+- **View**: Detailed view with full location path
+- **List**: Table view with filtering and sorting
+
+### Storage Management (Admin Only)
+- **Shelves**: Create and manage storage shelves
+- **Racks**: Organize racks within shelves
+- **Columns**: Set up columns within racks
+
+## API Endpoints
+
+### Archives
+- `GET /archives` - List all archives
+- `GET /archives/create` - Create form
+- `POST /archives` - Store new archive
+- `GET /archives/{id}` - Show archive details
+- `GET /archives/{id}/edit` - Edit form
+- `PUT /archives/{id}` - Update archive
+- `DELETE /archives/{id}` - Delete archive
+
+### Shelves (Admin Only)
+- `GET /shelves` - List all shelves
+- `GET /shelves/create` - Create form
+- `POST /shelves` - Store new shelf
+- `GET /shelves/{id}` - Show shelf details
+- `GET /shelves/{id}/edit` - Edit form
+- `PUT /shelves/{id}` - Update shelf
+- `DELETE /shelves/{id}` - Delete shelf
+
+### Racks (Admin Only)
+- `GET /racks` - List all racks
+- `GET /racks/create` - Create form
+- `POST /racks` - Store new rack
+- `GET /racks/{id}` - Show rack details
+- `GET /racks/{id}/edit` - Edit form
+- `PUT /racks/{id}` - Update rack
+- `DELETE /racks/{id}` - Delete rack
+
+### Columns (Admin Only)
+- `GET /columns` - List all columns
+- `GET /columns/create` - Create form
+- `POST /columns` - Store new column
+- `GET /columns/{id}` - Show column details
+- `GET /columns/{id}/edit` - Edit form
+- `PUT /columns/{id}` - Update column
+- `DELETE /columns/{id}` - Delete column
+
+## Technology Stack
+
+- **Backend**: Laravel 12, PHP 8.2+
+- **Frontend**: React 18, Inertia.js, Tailwind CSS
+- **Database**: SQLite (default), supports MySQL/PostgreSQL
+- **Authentication**: Laravel Breeze
+- **Build Tool**: Vite
+
+## Future Enhancements
+
+- [ ] Search and filtering functionality
+- [ ] Archive movement history tracking
+- [ ] Real-time visualization with grid layout
+- [ ] Bulk operations for archives
+- [ ] Export/import functionality
+- [ ] Advanced reporting and analytics
+- [ ] Barcode/QR code integration
+- [ ] Mobile-responsive improvements
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

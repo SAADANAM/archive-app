@@ -22,3 +22,7 @@ class AdminMiddleware
         return $next($request);
     }
 }
+
+        return $next($request);
+    }
+}

@@ -13,3 +13,8 @@ class Company extends Model
         'name',
     ];
 }
+
+    protected $fillable = [
+        'name',
+    ];
+}

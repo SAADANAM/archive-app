@@ -14,3 +14,9 @@ class Direction extends Model
         'description',
     ];
 }
+
+    protected $fillable = [
+        'name',
+        'description',
+    ];
+}

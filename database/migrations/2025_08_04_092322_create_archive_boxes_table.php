@@ -29,3 +29,7 @@ return new class extends Migration
         Schema::dropIfExists('archive_boxes');
     }
 };
+
+        Schema::dropIfExists('archive_boxes');
+    }
+};

@@ -99,3 +99,40 @@ class ArchiveBoxController extends Controller
             ->with('success', 'Archive box deleted successfully.');
     }
 }
+
+        ]);
+    }
+
+    public function edit(ArchiveBox $archiveBox)
+    {
+        $archives = Archive::all();
+        
+        return Inertia::render('ArchiveBoxes/Edit', [
+            'archiveBox' => $archiveBox,
+            'archives' => $archives,
+        ]);
+    }
+
+    public function update(Request $request, ArchiveBox $archiveBox)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'document_type' => 'required|string|max:255',
+            'status' => 'required|in:active,archived,pending,disposed',
+            'archive_id' => 'required|exists:archives,id',
+        ]);
+
+        $archiveBox->update($request->all());
+
+        return redirect()->route('archive-boxes.index')
+            ->with('success', 'Archive box updated successfully.');
+    }
+
+    public function destroy(ArchiveBox $archiveBox)
+    {
+        $archiveBox->delete();
+
+        return redirect()->route('archive-boxes.index')
+            ->with('success', 'Archive box deleted successfully.');
+    }
+}

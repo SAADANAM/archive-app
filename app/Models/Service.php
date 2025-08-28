@@ -14,3 +14,9 @@ class Service extends Model
         'description',
     ];
 }
+
+    protected $fillable = [
+        'name',
+        'description',
+    ];
+}

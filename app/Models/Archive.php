@@ -30,3 +30,25 @@ class Archive extends Model
         return $this->hasMany(ArchiveBox::class);
     }
 }
+
+        'title',
+        'reference_code',
+        'date_archived',
+        'status',
+        'column_id',
+    ];
+
+    protected $casts = [
+        'date_archived' => 'date',
+    ];
+
+    public function column(): BelongsTo
+    {
+        return $this->belongsTo(Column::class);
+    }
+
+    public function archiveBoxes(): HasMany
+    {
+        return $this->hasMany(ArchiveBox::class);
+    }
+}

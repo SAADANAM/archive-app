@@ -45,3 +45,20 @@ class CheckUsers extends Command
         return Command::SUCCESS;
     }
 }
+
+        $this->table(
+            ['ID', 'Name', 'Email', 'Role', 'Is Admin'],
+            $users->map(function ($user) {
+                return [
+                    $user->id,
+                    $user->name,
+                    $user->email,
+                    $user->role,
+                    $user->isAdmin() ? 'Yes' : 'No'
+                ];
+            })->toArray()
+        );
+        
+        return Command::SUCCESS;
+    }
+}

@@ -14,3 +14,9 @@ class Site extends Model
         'label',
     ];
 }
+
+    protected $fillable = [
+        'code',
+        'label',
+    ];
+}

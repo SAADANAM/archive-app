@@ -46,3 +46,12 @@ class HandleInertiaRequests extends Middleware
         ];
     }
 }
+
+                    'role' => $user->role,
+                    'isAdmin' => $user->isAdmin(),
+                    'isUser' => $user->isUser(),
+                ] : null,
+            ],
+        ];
+    }
+}

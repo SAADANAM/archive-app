@@ -15,3 +15,10 @@ class BoxType extends Model
         'width',
     ];
 }
+
+    protected $fillable = [
+        'name',
+        'length',
+        'width',
+    ];
+}

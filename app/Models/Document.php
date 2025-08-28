@@ -25,3 +25,20 @@ class Document extends Model
         return $this->belongsTo(ArchiveBox::class);
     }
 }
+
+
+    protected $fillable = [
+        'name',
+        'category',
+        'year',
+        'archive_box_id',
+        'shelf_id',
+        'rack_id',
+        'column_id',
+    ];
+
+    public function archiveBox(): BelongsTo
+    {
+        return $this->belongsTo(ArchiveBox::class);
+    }
+}

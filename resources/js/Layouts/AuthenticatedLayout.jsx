@@ -332,3 +332,161 @@ export default function AuthenticatedLayout({ header, children }) {
         </div>
     );
 }
+
+                                                ? 'inline-flex'
+                                                : 'hidden'
+                                        }
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M4 6h16M4 12h16M4 18h16"
+                                    />
+                                    <path
+                                        className={
+                                            showingNavigationDropdown
+                                                ? 'inline-flex'
+                                                : 'hidden'
+                                        }
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M6 18L18 6M6 6l12 12"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    className={
+                        (showingNavigationDropdown ? 'block' : 'hidden') +
+                        ' sm:hidden'
+                    }
+                >
+                    <div className="space-y-1 pb-3 pt-2">
+                        <ResponsiveNavLink
+                            href={route('dashboard')}
+                            active={route().current('dashboard')}
+                        >
+                            Dashboard
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route('archives.index')}
+                            active={route().current('archives.*')}
+                        >
+                            Archives
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route('archive-boxes.index')}
+                            active={route().current('archive-boxes.*')}
+                        >
+                            Archive Boxes
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            href={route('documents.index')}
+                            active={route().current('documents.*')}
+                        >
+                            Documents
+                        </ResponsiveNavLink>
+                        {user.isAdmin && (
+                            <>
+                                <ResponsiveNavLink
+                                    href={route('admin.index')}
+                                    active={route().current('admin.*')}
+                                >
+                                    Admin Management
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('shelves.index')}
+                                    active={route().current('shelves.*')}
+                                >
+                                    Shelves
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('racks.index')}
+                                    active={route().current('racks.*')}
+                                >
+                                    Racks
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('columns.index')}
+                                    active={route().current('columns.*')}
+                                >
+                                    Columns
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('settings.index')}
+                                    active={route().current('settings.*')}
+                                >
+                                    Settings
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('box-types.index')}
+                                    active={route().current('box-types.*')}
+                                >
+                                    Box Types
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('multi-step.step1')}
+                                    active={route().current('multi-step.*')}
+                                >
+                                    Multi-Step Form
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('room-management.index')}
+                                    active={route().current('room-management.*')}
+                                >
+                                    Room Management
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('storage-availability.index')}
+                                    active={route().current('storage-availability.*')}
+                                >
+                                    Storage Availability
+                                </ResponsiveNavLink>
+                            </>
+                        )}
+                    </div>
+
+                    <div className="border-t border-gray-200 pb-1 pt-4">
+                        <div className="px-4">
+                            <div className="text-base font-medium text-gray-800">
+                                {user.name}
+                            </div>
+                            <div className="text-sm font-medium text-gray-500">
+                                {user.email}
+                            </div>
+                            <div className="text-xs text-gray-400">
+                                Role: {user.role}
+                            </div>
+                        </div>
+
+                        <div className="mt-3 space-y-1">
+                            <ResponsiveNavLink href={route('profile.edit')}>
+                                Profile
+                            </ResponsiveNavLink>
+                            <ResponsiveNavLink
+                                method="post"
+                                href={route('logout')}
+                                as="button"
+                            >
+                                Log Out
+                            </ResponsiveNavLink>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            {header && (
+                <header className="bg-white shadow">
+                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                        {header}
+                    </div>
+                </header>
+            )}
+
+            <main>{children}</main>
+        </div>
+    );
+}

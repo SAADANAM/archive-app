@@ -117,3 +117,58 @@ class ShelfController extends Controller
         return response()->json($shelves);
     }
 }
+
+        $shelf = Shelf::findOrFail($id);
+        
+        return Inertia::render('Shelves/Edit', [
+            'shelf' => $shelf,
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $shelf = Shelf::findOrFail($id);
+        
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'location_description' => 'nullable|string',
+        ]);
+
+        $shelf->update($validated);
+
+        return redirect()->route('shelves.index')
+            ->with('success', 'Shelf updated successfully.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $shelf = Shelf::findOrFail($id);
+        $shelf->delete();
+
+        return redirect()->route('shelves.index')
+            ->with('success', 'Shelf deleted successfully.');
+    }
+
+    /**
+     * Get shelves for location selection.
+     */
+    public function getForLocationSelection()
+    {
+        $shelves = Shelf::select('id', 'name', 'room_id', 'room_name', 'shelf_dimensions', 'depth')
+            ->with(['racks' => function($query) {
+                $query->select('id', 'name', 'shelf_id')
+                    ->with(['columns' => function($query) {
+                        $query->select('id', 'name', 'rack_id');
+                    }]);
+            }])
+            ->get();
+        
+        return response()->json($shelves);
+    }
+}

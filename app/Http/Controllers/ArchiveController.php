@@ -111,3 +111,52 @@ class ArchiveController extends Controller
             ->with('success', 'Archive deleted successfully.');
     }
 }
+
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $archive = Archive::findOrFail($id);
+        $columns = Column::with(['rack.shelf'])->get();
+        
+        return Inertia::render('Archives/Edit', [
+            'archive' => $archive,
+            'columns' => $columns,
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $archive = Archive::findOrFail($id);
+        
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'reference_code' => 'required|string|unique:archives,reference_code,' . $id,
+            'date_archived' => 'required|date',
+            'status' => 'required|in:active,inactive,archived',
+            'column_id' => 'required|exists:columns,id',
+        ]);
+
+        $archive->update($validated);
+
+        return redirect()->route('archives.index')
+            ->with('success', 'Archive updated successfully.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $archive = Archive::findOrFail($id);
+        $archive->delete();
+
+        return redirect()->route('archives.index')
+            ->with('success', 'Archive deleted successfully.');
+    }
+}

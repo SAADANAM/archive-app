@@ -107,3 +107,48 @@ class RackController extends Controller
             ->with('success', 'Rack deleted successfully.');
     }
 }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $rack = Rack::findOrFail($id);
+        $shelves = Shelf::all();
+        
+        return Inertia::render('Racks/Edit', [
+            'rack' => $rack,
+            'shelves' => $shelves,
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $rack = Rack::findOrFail($id);
+        
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'shelf_id' => 'required|exists:shelves,id',
+        ]);
+
+        $rack->update($validated);
+
+        return redirect()->route('racks.index')
+            ->with('success', 'Rack updated successfully.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $rack = Rack::findOrFail($id);
+        $rack->delete();
+
+        return redirect()->route('racks.index')
+            ->with('success', 'Rack deleted successfully.');
+    }
+}

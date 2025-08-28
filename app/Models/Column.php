@@ -23,3 +23,18 @@ class Column extends Model
         return $this->hasMany(Archive::class);
     }
 }
+
+        'name',
+        'rack_id',
+    ];
+
+    public function rack(): BelongsTo
+    {
+        return $this->belongsTo(Rack::class);
+    }
+
+    public function archives(): HasMany
+    {
+        return $this->hasMany(Archive::class);
+    }
+}

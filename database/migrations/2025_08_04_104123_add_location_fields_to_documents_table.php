@@ -31,3 +31,8 @@ return new class extends Migration
         });
     }
 };
+
+            $table->dropColumn(['shelf_id', 'rack_id', 'column_id']);
+        });
+    }
+};

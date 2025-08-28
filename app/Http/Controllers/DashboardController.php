@@ -19,3 +19,14 @@ class DashboardController extends Controller
         ]);
     }
 }
+
+    {
+        $shelves = Shelf::with(['racks.columns.archives'])
+            ->get();
+
+        return Inertia::render('Dashboard', [
+            'shelves' => $shelves,
+            'user' => auth()->user(),
+        ]);
+    }
+}
